@@ -412,7 +412,7 @@ const ProfilePage = ({ onNavigate, language = 'es', userName = '' }) => {
                       Contactos de Confianza (máx. 2)
                     </h3>
                     <p className="text-xs text-gray-500">
-                      Incluye código de país en el teléfono para habilitar WhatsApp (ej. +52 55 1234 5678).
+                      Incluye código de país en el teléfono para habilitar WhatsApp (ej. +505 1234 5678).
                     </p>
                   </div>
                   {draftContacts.length < 2 && (
@@ -421,7 +421,7 @@ const ProfilePage = ({ onNavigate, language = 'es', userName = '' }) => {
                       onClick={handleAddContactSlot}
                       className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 shrink-0 bg-indigo-50 px-3 py-1.5 rounded-xl"
                     >
-                      <Plus size={14} /> Añadir otro
+                      <Plus size={14} /> Añadir otro contacto
                     </button>
                   )}
                 </div>
@@ -469,7 +469,7 @@ const ProfilePage = ({ onNavigate, language = 'es', userName = '' }) => {
 
                       <input
                         type="tel"
-                        placeholder="Teléfono con lada/país (ej. +52 55 1234 5678)"
+                        placeholder="Teléfono con codigo de país (ej. +505 1234 5678)"
                         value={contact.phone}
                         onChange={(e) =>
                           handleContactChange(idx, 'phone', e.target.value)
