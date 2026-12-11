@@ -20,9 +20,11 @@ const STABILIZER_SUGGESTIONS = [
 
 const EMPTY_CONTACT = { name: '', relation: '', phone: '' };
 
-const ProfilePage = ({ onNavigate, language = 'es' }) => {
+const ProfilePage = ({ onNavigate, language = 'es', userName = '' }) => {
   const isEn = language === 'en';
-  const [fullName, setFullName] = useState('');
+  const [fullName, setFullName] = useState(() =>
+    formatFullName(userName || auth.currentUser?.displayName || '')
+  );
   const [lastScore, setLastScore] = useState(null);
   const [miniChartData, setMiniChartData] = useState([]);
   const [showCrisisModal, setShowCrisisModal] = useState(false); // Estado para el modal SOS
@@ -38,6 +40,12 @@ const ProfilePage = ({ onNavigate, language = 'es' }) => {
   const [newStabilizer, setNewStabilizer] = useState('');
   const [savingSupport, setSavingSupport] = useState(false);
   const [supportFeedback, setSupportFeedback] = useState('');
+
+  useEffect(() => {
+    if (userName) {
+      setFullName(formatFullName(userName));
+    }
+  }, [userName]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -484,7 +492,7 @@ const ProfilePage = ({ onNavigate, language = 'es' }) => {
                   </p>
                 </div>
 
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="text"
                     placeholder="Ej. Escuchar música suave, abrazar a mi mascota..."
@@ -496,12 +504,12 @@ const ProfilePage = ({ onNavigate, language = 'es' }) => {
                         handleAddStabilizer();
                       }
                     }}
-                    className="flex-1 px-3.5 py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-300"
+                    className="w-full sm:flex-1 px-3.5 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-300"
                   />
                   <button
                     type="button"
                     onClick={() => handleAddStabilizer()}
-                    className="px-4 py-2 bg-teal-600 text-white text-sm font-bold rounded-xl hover:bg-teal-700 transition-colors flex items-center gap-1 shrink-0"
+                    className="w-full sm:w-auto px-4 py-2.5 bg-teal-600 text-white text-sm font-bold rounded-xl hover:bg-teal-700 transition-colors flex items-center justify-center gap-1 shrink-0"
                   >
                     <Plus size={16} /> Agregar
                   </button>

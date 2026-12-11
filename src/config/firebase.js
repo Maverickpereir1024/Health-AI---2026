@@ -12,7 +12,32 @@ const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
-const app = initializeApp(firebaseConfig);
+export const missingFirebaseEnvVars = [
+  ['VITE_FIREBASE_API_KEY', firebaseConfig.apiKey],
+  ['VITE_FIREBASE_AUTH_DOMAIN', firebaseConfig.authDomain],
+  ['VITE_FIREBASE_PROJECT_ID', firebaseConfig.projectId],
+  ['VITE_FIREBASE_APP_ID', firebaseConfig.appId],
+]
+  .filter(([, value]) => !value)
+  .map(([key]) => key);
 
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+let app = null;
+let auth = null;
+let db = null;
+let firebaseInitError = '';
+
+if (missingFirebaseEnvVars.length > 0) {
+  firebaseInitError = `Faltan variables de entorno de Firebase: ${missingFirebaseEnvVars.join(', ')}`;
+  console.error(firebaseInitError);
+} else {
+  try {
+    app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+  } catch (err) {
+    firebaseInitError = err?.message || 'Error inicializando Firebase';
+    console.error('Error inicializando Firebase:', err);
+  }
+}
+
+export { auth, db, firebaseInitError };
