@@ -486,7 +486,7 @@ const UserProfilePage = ({
                     : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-100'
                 }`}
               >
-                🇪🇸 {t.spanish}
+                {t.spanish}
               </button>
               <button
                 type="button"
@@ -497,7 +497,7 @@ const UserProfilePage = ({
                     : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-100'
                 }`}
               >
-                🇺🇸 {t.english}
+                {t.english}
               </button>
             </div>
           </div>
